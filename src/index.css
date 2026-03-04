@@ -1,0 +1,536 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Industrial Dark Theme */
+    --background: 0 0% 5%;
+    --foreground: 0 0% 90%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 90%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 90%;
+
+    /* Neon Orange Primary */
+    --primary: 25 100% 50%;
+    --primary-foreground: 0 0% 5%;
+    --primary-glow: 25 100% 60%;
+
+    /* Brushed Steel Secondary */
+    --secondary: 220 10% 18%;
+    --secondary-foreground: 0 0% 85%;
+
+    /* Muted Steel */
+    --muted: 220 8% 12%;
+    --muted-foreground: 220 10% 55%;
+
+    /* Electric Blue Accent */
+    --accent: 200 100% 50%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 10% 20%;
+    --input: 220 10% 15%;
+    --ring: 25 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom Industrial Variables */
+    --neon-orange: 25 100% 50%;
+    --neon-blue: 200 100% 50%;
+    --steel-dark: 220 10% 12%;
+    --steel-light: 220 10% 25%;
+    --industrial-black: 0 0% 5%;
+    --industrial-charcoal: 0 0% 8%;
+
+    /* Gradients */
+    --gradient-industrial: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(220 10% 12%) 50%, hsl(0 0% 5%) 100%);
+    --gradient-neon: linear-gradient(90deg, hsl(25 100% 50%) 0%, hsl(35 100% 55%) 100%);
+    --gradient-steel: linear-gradient(180deg, hsl(220 10% 20%) 0%, hsl(220 10% 12%) 100%);
+    --gradient-glow: radial-gradient(circle at center, hsl(25 100% 50% / 0.3) 0%, transparent 70%);
+
+    /* Shadows */
+    --shadow-neon: 0 0 20px hsl(25 100% 50% / 0.4), 0 0 40px hsl(25 100% 50% / 0.2);
+    --shadow-card: 0 4px 30px hsl(0 0% 0% / 0.5);
+    --shadow-elevated: 0 20px 60px hsl(0 0% 0% / 0.6);
+
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 25 100% 50%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 220 10% 15%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 220 10% 20%;
+    --sidebar-ring: 25 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: 
+      radial-gradient(circle at 20% 50%, hsl(25 100% 50% / 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsl(200 100% 50% / 0.02) 0%, transparent 50%);
+  }
+
+  /* Industrial grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    z-index: 9999;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  /* Neon Button Glow Effect */
+  .btn-neon {
+    @apply relative overflow-hidden transition-all duration-300;
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.5);
+  }
+
+  .btn-neon:hover {
+    box-shadow: var(--shadow-neon);
+    transform: translateY(-2px);
+  }
+
+  .btn-neon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.3), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .btn-neon:hover::before {
+    left: 100%;
+  }
+
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50 rounded-lg;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* HUD Style Border */
+  .hud-border {
+    @apply relative;
+  }
+
+  .hud-border::before,
+  .hud-border::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: hsl(var(--primary));
+    border-style: solid;
+  }
+
+  .hud-border::before {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+  }
+
+  .hud-border::after {
+    bottom: 0;
+    right: 0;
+    border-width: 0 2px 2px 0;
+  }
+
+  /* Product Card 3D Tilt */
+  .card-tilt {
+    @apply transition-transform duration-300;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+
+  .card-tilt:hover {
+    transform: rotateY(-5deg) rotateX(5deg) translateZ(10px);
+  }
+
+  /* Neon Edge Glow */
+  .neon-edge {
+    @apply relative;
+  }
+
+  .neon-edge::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(45deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)));
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+
+  .neon-edge:hover::before {
+    opacity: 0.6;
+    filter: blur(8px);
+  }
+
+  /* Industrial Section Divider */
+  .section-divider {
+    @apply relative overflow-hidden;
+  }
+
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.5), transparent);
+  }
+
+  /* Kinetic Text Animation */
+  .kinetic-text {
+    @apply inline-block;
+    animation: kinetic 3s ease-in-out infinite;
+  }
+
+  /* Category Tile */
+  .category-tile {
+    @apply relative overflow-hidden rounded-lg transition-all duration-500;
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 90% 100%, 0 100%);
+  }
+
+  .category-tile:hover {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 0 100%);
+    transform: scale(1.02);
+  }
+
+  /* Form Input Industrial Style */
+  .input-industrial {
+    @apply bg-input border border-border/50 rounded transition-all duration-300;
+  }
+
+  .input-industrial:focus {
+    @apply border-primary ring-2 ring-primary/20;
+    box-shadow: 0 0 15px hsl(var(--primary) / 0.2);
+  }
+
+  /* Floating Label */
+  .floating-label {
+    @apply absolute left-3 transition-all duration-300 pointer-events-none;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .floating-label.active {
+    @apply text-xs text-primary;
+    top: 0;
+    transform: translateY(-50%) scale(0.85);
+    background: hsl(var(--background));
+    padding: 0 4px;
+  }
+}
+
+@layer utilities {
+  .text-gradient-neon {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-neon);
+  }
+
+  .bg-industrial {
+    background: var(--gradient-industrial);
+  }
+
+  .shadow-neon {
+    box-shadow: var(--shadow-neon);
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+
+  .animate-kinetic {
+    animation: kinetic 3s ease-in-out infinite;
+  }
+}
+
+@keyframes kinetic {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+  75% {
+    transform: translateY(5px) rotate(1deg);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.6), 0 0 60px hsl(var(--primary) / 0.3);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glitch {
+  0%, 100% { 
+    transform: translate(0); 
+    filter: hue-rotate(0deg);
+  }
+  20% { 
+    transform: translate(-2px, 2px); 
+    filter: hue-rotate(90deg);
+  }
+  40% { 
+    transform: translate(-2px, -2px); 
+    filter: hue-rotate(180deg);
+  }
+  60% { 
+    transform: translate(2px, 2px); 
+    filter: hue-rotate(270deg);
+  }
+  80% { 
+    transform: translate(2px, -2px); 
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes wave {
+  0%, 100% { 
+    transform: translateX(-100%); 
+  }
+  50% { 
+    transform: translateX(100%); 
+  }
+}
+
+@keyframes gridMove {
+  0% { 
+    background-position: 0 0; 
+  }
+  100% { 
+    background-position: 20px 20px; 
+  }
+}
+
+@keyframes particle1 {
+  0% { 
+    transform: translate(0, 0) scale(1); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: translate(-30px, -30px) scale(0); 
+    opacity: 0; 
+  }
+}
+
+@keyframes particle2 {
+  0% { 
+    transform: translate(0, 0) scale(1); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: translate(30px, -30px) scale(0); 
+    opacity: 0; 
+  }
+}
+
+@keyframes particle3 {
+  0% { 
+    transform: translate(0, 0) scale(1); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: translate(0, 30px) scale(0); 
+    opacity: 0; 
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  33% {
+    transform: translateY(-20px) translateX(10px);
+  }
+  66% {
+    transform: translateY(20px) translateX(-10px);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes blueprint-scroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 50px 50px;
+  }
+}
+
+/* Blueprint background pattern */
+.bg-blueprint {
+  background-image: 
+    linear-gradient(hsl(var(--primary) / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--primary) / 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: blueprint-scroll 20s linear infinite;
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scrollbar hide utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
